@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeto Transformação — baixe a demo</title>
+<meta name="description" content="Aplicativo de doações, eventos solidários e pedidos de ajuda. Baixe a versão de demonstração para Android.">
+<meta property="og:title" content="Projeto Transformação — baixe a demo">
+<meta property="og:description" content="Doações, eventos solidários e pedidos de ajuda no seu celular. Versão de demonstração para Android.">
+<meta property="og:image" content="img/home.jpg">
+<meta name="theme-color" content="#D63384">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #D63384;
+    --primary-dark: #B0236A;
+    --grad: linear-gradient(135deg, #8B2FC9 0%, #D63384 55%, #FF6B35 100%);
+    --bg: #F8F8F8;
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --body: #3D3D3D;
+    --muted: #6B6B6B;
+    --border: #E0E0E0;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--body);
+    font: 400 16px/1.6 Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--primary-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* topo */
+  header.hero { background: var(--grad); color: #fff; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
+  .bar img { width: 36px; height: 36px; background: #fff; border-radius: 50%; padding: 4px; }
+  .bar span { font-weight: 600; letter-spacing: .08em; font-size: 14px; text-transform: uppercase; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 28px 0 0; }
+  .hero h1 { color: #fff; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 0 0 14px; font-weight: 700; }
+  .hero p.lead { font-size: 18px; margin: 0 0 28px; color: rgba(255,255,255,.92); max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    background: #fff; color: var(--primary-dark); font-weight: 600; font-size: 17px;
+    padding: 14px 26px; border-radius: 999px; box-shadow: 0 8px 24px rgba(60,0,60,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(60,0,60,.3); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .meta { font-size: 14px; color: rgba(255,255,255,.88); }
+  .qr { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 14px; color: rgba(255,255,255,.92); }
+  .qr #qrcode { background: #fff; padding: 8px; border-radius: 12px; width: 112px; height: 112px; flex: none; }
+  .qr #qrcode img, .qr #qrcode svg { width: 100%; height: 100%; }
+  .phone {
+    justify-self: center; width: min(300px, 80%); margin-bottom: -60px;
+    border: 10px solid #1A1A1A; border-radius: 38px; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(40,0,40,.35); background: #fff;
+  }
+  .hero-pad { height: 60px; }
+
+  /* seções */
+  section.wrap { padding-top: 72px; padding-bottom: 8px; }
+  h2 { color: var(--text); font-size: 28px; margin: 0 0 8px; font-weight: 700; }
+  .sub { margin: 0 0 32px; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .shot { margin: 0; background: var(--surface); border-radius: var(--radius); padding: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .shot img { border-radius: 12px; aspect-ratio: 540 / 1170; object-fit: cover; object-position: top; width: 100%; }
+  .shot figcaption { padding: 12px 6px 6px; font-size: 14px; }
+  .shot b { display: block; color: var(--text); font-weight: 600; font-size: 15px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 22px; border: 1px solid var(--border); }
+  .card h3 { margin: 10px 0 6px; font-size: 17px; color: var(--text); font-weight: 600; }
+  .card p { margin: 0; font-size: 15px; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #FFF0F5; color: var(--primary); }
+  .ico svg { width: 22px; height: 22px; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 16px 18px 16px 64px; background: var(--surface); border-radius: 14px; border: 1px solid var(--border); }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--grad); color: #fff; font-weight: 600; display: grid; place-items: center; font-size: 15px;
+  }
+  ol.steps b { color: var(--text); font-weight: 600; }
+  .note { margin-top: 24px; max-width: 760px; padding: 16px 18px; border-radius: 14px; background: #FFF7E6; border: 1px solid #F5D9A8; font-size: 15px; }
+
+  footer { margin-top: 80px; padding: 28px 0 36px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: left; }
+    .phone { width: min(260px, 70%); }
+    .shots { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: 1fr; }
+    .qr { display: none; }
+  }
+  @media (max-width: 420px) {
+    .wrap { padding: 0 16px; }
+    .btn { width: 100%; justify-content: center; }
+    .shots { gap: 12px; }
+    ol.steps li { padding-left: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <img src="img/logo-symbol.png" alt="" width="36" height="36">
+      <span>Projeto Transformação</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Doações, eventos e ajuda para a comunidade, no seu celular.</h1>
+        <p class="lead">Veja eventos solidários, doe itens, serviços ou dinheiro via PIX e encontre quem precisa de ajuda perto de você.</p>
+        <div class="cta">
+          <a class="btn" id="download" href="https://github.com/PedroMenes/projeto-transformacao-demo/releases/latest/download/projeto-transformacao.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Baixar para Android
+          </a>
+          <span class="meta" id="meta">Versão de demonstração · Android 7.0 ou superior</span>
+        </div>
+        <div class="qr">
+          <div id="qrcode" role="img" aria-label="QR Code para abrir esta página no celular"></div>
+          <span>Está no computador?<br>Aponte a câmera do celular<br>para baixar direto nele.</span>
+        </div>
+      </div>
+      <img class="phone" src="img/home.jpg" alt="Tela inicial do app com o próximo evento solidário e as categorias de doação" width="540" height="1170">
+    </div>
+  </div>
+  <div class="hero-pad"></div>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="telas">
+    <h2 id="telas">Conheça o app</h2>
+    <p class="sub">Sem conta você já navega por tudo. A conta só é pedida quando você participa ou doa.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/home.jpg" alt="Tela inicial" loading="lazy" width="540" height="1170"><figcaption><b>Início</b>Próximos eventos e o que está precisando de doação.</figcaption></figure>
+      <figure class="shot"><img src="img/categorias.jpg" alt="Categorias de itens para doação" loading="lazy" width="540" height="1170"><figcaption><b>Itens para doação</b>Cesta básica, roupas, material escolar e mais.</figcaption></figure>
+      <figure class="shot"><img src="img/eventos.jpg" alt="Tela de eventos solidários" loading="lazy" width="540" height="1170"><figcaption><b>Eventos solidários</b>Confirme presença com um toque.</figcaption></figure>
+      <figure class="shot"><img src="img/doacao.jpg" alt="Canal da Doação com as opções item, dinheiro e serviço" loading="lazy" width="540" height="1170"><figcaption><b>Canal da Doação</b>Doe um item, dinheiro via PIX ou o seu tempo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="recursos">
+    <h2 id="recursos">O que dá para fazer</h2>
+    <p class="sub">Tudo o que é publicado passa pela equipe do projeto antes de aparecer para todos.</p>
+    <div class="features">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+        <h3>Doar</h3>
+        <p>Ofereça itens com foto, um serviço voluntário ou faça uma doação em dinheiro pela chave PIX do projeto.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Participar de eventos</h3>
+        <p>Veja as ações da comunidade, confirme sua presença e cancele se não puder ir.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h3>Pedir e oferecer ajuda</h3>
+        <p>Registre uma necessidade ou toque em “Quero ajudar” em um pedido de alguém da comunidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="instalar">
+    <h2 id="instalar">Como instalar</h2>
+    <p class="sub">O app ainda não está na Play Store, então a instalação é feita pelo arquivo.</p>
+    <ol class="steps">
+      <li><b>Baixe no próprio celular</b> tocando em “Baixar para Android”.</li>
+      <li><b>Abra o arquivo baixado</b> pela notificação ou pela pasta Downloads.</li>
+      <li><b>Permita a instalação.</b> O Android pede para autorizar o navegador a instalar apps: toque em Configurações e ative “Permitir desta fonte”.</li>
+      <li><b>Se o Play Protect avisar</b> que o app não é verificado, toque em “Mais detalhes” e depois em “Instalar mesmo assim”. Isso acontece com qualquer app instalado fora da loja.</li>
+      <li><b>Para atualizar</b>, baixe a versão nova por esta mesma página e instale por cima. Seus dados continuam.</li>
+    </ol>
+    <p class="note"><b>Versão de demonstração.</b> O app funciona de verdade: contas, doações e pedidos ficam salvos e são vistos pela equipe do projeto. Você pode excluir sua conta a qualquer momento em Meu perfil.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Projeto Transformação · 2026</span>
+    <span>Disponível para Android 7.0 ou superior</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  (function () {
+    var box = document.getElementById('qrcode');
+    if (!box || typeof qrcode !== 'function') return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(location.href.split('#')[0]);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) {
+      box.parentNode.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>

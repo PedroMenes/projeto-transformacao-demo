@@ -53,6 +53,10 @@
     transition: transform .15s ease, box-shadow .15s ease;
   }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(60,0,60,.3); }
+  .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.85); box-shadow: none; padding: 12px 24px; }
+  .btn.ghost:hover { background: rgba(255,255,255,.12); }
+  .cta .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .meta { flex-basis: 100%; }
   .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .btn svg { width: 22px; height: 22px; flex: none; }
   .meta { font-size: 14px; color: rgba(255,255,255,.88); }
@@ -104,7 +108,7 @@
   }
   @media (max-width: 420px) {
     .wrap { padding: 0 16px; }
-    .btn { width: 100%; justify-content: center; }
+    .btn, .cta .buttons { width: 100%; justify-content: center; }
     .shots { gap: 12px; }
     ol.steps li { padding-left: 58px; }
   }
@@ -124,11 +128,17 @@
         <h1>Doações, eventos e ajuda para a comunidade, no seu celular.</h1>
         <p class="lead">Veja eventos solidários, doe itens, serviços ou dinheiro via PIX e encontre quem precisa de ajuda perto de você.</p>
         <div class="cta">
-          <a class="btn" id="download" href="https://github.com/PedroMenes/projeto-transformacao-demo/releases/latest/download/projeto-transformacao.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Baixar para Android
-          </a>
-          <span class="meta" id="meta">Versão 1.0.0 (build 9) · 64 MB · Android 7.0 ou superior</span>
+          <div class="buttons" id="buttons">
+            <a class="btn" id="download" href="https://github.com/PedroMenes/projeto-transformacao-demo/releases/latest/download/projeto-transformacao.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Baixar para Android
+            </a>
+            <a class="btn ghost" id="webapp" href="app/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              Usar no iPhone ou no navegador
+            </a>
+          </div>
+          <span class="meta" id="meta">Android: versão 1.0.0 (build 9) · 64 MB · Android 7.0 ou superior. iPhone e computador: abre no navegador, sem instalar arquivo.</span>
         </div>
         <div class="qr">
           <div id="qrcode" role="img" aria-label="QR Code para abrir esta página no celular"></div>
@@ -176,7 +186,7 @@
   </section>
 
   <section class="wrap" aria-labelledby="instalar">
-    <h2 id="instalar">Como instalar</h2>
+    <h2 id="instalar">Como instalar no Android</h2>
     <p class="sub">O app ainda não está na Play Store, então a instalação é feita pelo arquivo.</p>
     <ol class="steps">
       <li><b>Baixe no próprio celular</b> tocando em “Baixar para Android”.</li>
@@ -187,6 +197,18 @@
     </ol>
     <p class="note"><b>Versão de demonstração.</b> O app funciona de verdade: contas, doações e pedidos ficam salvos e são vistos pela equipe do projeto. Você pode excluir sua conta a qualquer momento em Meu perfil.</p>
   </section>
+
+  <section class="wrap" aria-labelledby="iphone">
+    <h2 id="iphone">No iPhone</h2>
+    <p class="sub">No iPhone o app roda pelo navegador e pode ficar na Tela de Início como qualquer outro app. Não precisa baixar arquivo.</p>
+    <ol class="steps">
+      <li><b>Abra esta página no Safari</b> e toque em “Usar no iPhone ou no navegador”.</li>
+      <li><b>Toque no botão Compartilhar</b> (o quadrado com a seta para cima, na barra do Safari).</li>
+      <li><b>Escolha “Adicionar à Tela de Início”</b> e confirme em “Adicionar”.</li>
+      <li><b>Abra pelo ícone do Projeto Transformação</b> na Tela de Início. A mesma conta funciona no Android, no iPhone e no computador.</li>
+    </ol>
+    <p class="note"><b>Esqueceu a senha no iPhone?</b> Peça o link pelo Safari e abra o e-mail no mesmo aparelho: o link volta para o Safari, onde você cria a senha nova. Depois é só entrar pelo ícone.</p>
+  </section>
 </main>
 
 <footer>
@@ -196,6 +218,17 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!ios) return;
+    var web = document.getElementById('webapp'), apk = document.getElementById('download');
+    web.classList.remove('ghost'); apk.classList.add('ghost');
+    web.lastChild.textContent = ' Abrir o app no iPhone';
+    document.getElementById('buttons').insertBefore(web, apk);
+  })();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
   (function () {
